@@ -504,14 +504,37 @@ class ManageAliasActivity : BaseActivity(),
     private fun setOnSwitchChangeListeners() {
         binding.activityManageAliasGeneralActions.activityManageAliasActiveSwitchLayout.setOnSwitchCheckedChangedListener { compoundButton, checked -> // Using forceswitch can toggle onCheckedChangeListener programmatically without having to press the actual switch
             if (compoundButton.isPressed || forceSwitch) {
-                binding.activityManageAliasGeneralActions.activityManageAliasActiveSwitchLayout.showProgressBar(true)
                 forceSwitch = false
-                shouldRefreshOnFinish = true
                 if (checked) {
+                    binding.activityManageAliasGeneralActions.activityManageAliasActiveSwitchLayout.showProgressBar(true)
+                    shouldRefreshOnFinish = true
                     lifecycleScope.launch {
                         activateAlias()
                     }
+                } else if (!shouldDeactivateThisAlias && ServiceLocator.settingsManager.getSettingsBool(SettingsManager.PREFS.CONFIRM_ALIAS_DEACTIVATION)) {
+                    MaterialDialogHelper.showMaterialDialog(
+                        context = this@ManageAliasActivity,
+                        title = resources.getString(R.string.deactivate_alias),
+                        message = resources.getString(R.string.deactivate_alias_confirmation_desc),
+                        icon = R.drawable.ic_circle_check,
+                        positiveButtonText = resources.getString(R.string.deactivate_alias),
+                        positiveButtonAction = {
+                            binding.activityManageAliasGeneralActions.activityManageAliasActiveSwitchLayout.showProgressBar(true)
+                            shouldRefreshOnFinish = true
+                            lifecycleScope.launch {
+                                deactivateAlias()
+                            }
+                        },
+                        negativeButtonText = resources.getString(R.string.cancel),
+                        negativeButtonAction = {
+                            binding.activityManageAliasGeneralActions.activityManageAliasActiveSwitchLayout.setSwitchChecked(true)
+                        }
+                    ).setOnCancelListener {
+                        binding.activityManageAliasGeneralActions.activityManageAliasActiveSwitchLayout.setSwitchChecked(true)
+                    }.show()
                 } else {
+                    binding.activityManageAliasGeneralActions.activityManageAliasActiveSwitchLayout.showProgressBar(true)
+                    shouldRefreshOnFinish = true
                     lifecycleScope.launch {
                         deactivateAlias()
                     }

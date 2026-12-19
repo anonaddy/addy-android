@@ -14,7 +14,7 @@ configure<ApplicationExtension> {
     //compileSdkPreview = "Tiramisu"
     defaultConfig {
         applicationId = namespace
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         /*
         Set the first two digits of the version code to the targetSdkVersion, such as 28.
@@ -23,10 +23,10 @@ configure<ApplicationExtension> {
         Reserve the last two digits for a multi-APK variant, 00 for app, 01 for wearOS
          */
 
-        // SDK 37 + v6.6.3 + release 01 + 00 (for app)
-        versionCode = 376630200 // https://developer.android.com/training/wearables/packaging //TODO set back to release 01 on version bump
+        // SDK 37 + v6.6.4 + release 01 + 00 (for app)
+        versionCode = 376640100 // https://developer.android.com/training/wearables/packaging
         // The "v" is important, as the updater class compares with the RSS feed on GitHub
-        versionName = "v6.6.3"
+        versionName = "v6.6.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -88,15 +88,15 @@ kotlin {
 dependencies {
     implementation(project(":anonaddy_shared"))
 
-    implementation("androidx.core:core-ktx:1.19.0")
+    implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.2.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.0")
-    implementation("androidx.fragment:fragment-ktx:1.9.0")
-    implementation("androidx.activity:activity-ktx:1.13.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
+    implementation("androidx.fragment:fragment-ktx:1.9.2")
+    implementation("androidx.activity:activity-ktx:1.13.1")
 
     // Core library desugaring for pre-oreo java.time
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
@@ -106,13 +106,13 @@ dependencies {
     implementation("com.github.omtodkar:ShimmerRecyclerView:v0.4.1")
 
     // Securing app
-    implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.biometric:biometric:1.4.0")
 
     // Scanning QR codes
     implementation("com.github.yuriy-budiyev:code-scanner:2.3.2")
 
     // WorkManager for background worker
-    implementation("androidx.work:work-runtime-ktx:2.11.2")
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
 
     // Charts / Donut
     implementation("app.futured.donut:donut:2.3.0")

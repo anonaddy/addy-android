@@ -5,9 +5,9 @@ buildscript {
         // https://developer.android.com/jetpack/androidx/releases/wear-compose
         set("wear_compose_version", "1.7.2")
         // https://developer.android.com/jetpack/androidx/releases/compose
-        set("compose_version", "1.13.0")
+        set("compose_version", "1.13.1")
         // https://developer.android.com/jetpack/androidx/releases/activity
-        set("compose_activity_version", "1.13.0")
+        set("compose_activity_version", "1.13.1")
         // https://developer.android.com/jetpack/androidx/releases/compose-material3
         set("compose_material_version", "1.5.0")
         // https://developer.android.com/jetpack/androidx/releases/wear-tiles

@@ -28,22 +28,21 @@
             android:background="@color/selected_background_color"
             android:baselineAligned="false"
             android:orientation="horizontal"
-            android:padding="@dimen/cardview_padding"
-            android:weightSum="12">
+            android:padding="@dimen/cardview_padding">
 
             <LinearLayout
                 android:id="@+id/aliases_recyclerview_list_LL1"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
                 android:layout_marginEnd="16dp"
-                android:layout_weight="1.5"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="vertical">
 
                 <app.futured.donut.DonutProgressView
                     android:id="@+id/aliases_recyclerview_list_chart"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     app:donut_animateChanges="false"
                     app:donut_bgLineColor="@android:color/transparent"
                     app:donut_gapAngle="270"
@@ -57,7 +56,8 @@
                 android:id="@+id/aliases_recyclerview_list_LL2"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="8.5"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
@@ -67,9 +67,8 @@
                     android:layout_marginBottom="2dp"
                     android:ellipsize="end"
                     android:fontFamily="sans-serif-medium"
-                    android:lines="1"
-                    android:maxLines="1"
-                    android:singleLine="true"
+                    android:maxLines="2"
+                    android:singleLine="false"
                     android:text="e4eba4f0-16e5-457a-9648-a6ba518ace43@dontusemy.email"
                     android:textAllCaps="false"
                     android:textColor="@color/BlackWhite"
@@ -103,16 +102,17 @@
 
             <LinearLayout
                 android:id="@+id/aliases_recyclerview_list_LL3"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
                 android:layout_marginStart="16dp"
-                android:layout_weight="2"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="8dp">
 
                 <ImageView
                     android:id="@+id/aliases_recyclerview_list_copy"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:contentDescription="@string/copy_alias"

@@ -1,0 +1,7 @@
+What's new in addy.io 6.6.4:
+• Added "Confirm alias deactivation" setting to prevent accidental taps
+• Added option to show alias description in Watch Alias notifications
+• Included deleted aliases when filtering or searching under "All"
+• Improved landscape alias list readability and fixed donut chart clipping
+• Added "contains word" and "does not contain word" rule match options
+• Minimum supported Android version is now Android 7.0 (API 24)

@@ -52,7 +52,8 @@ class AliasWatcher(private val context: Context) {
                         NotificationHelper(context).createAliasWatcherNotification(
                             currentEmailsForwarded - previousEmailsForwarded,
                             alias.id,
-                            alias.email
+                            alias.email,
+                            alias.description
                         )
                     }
 

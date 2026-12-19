@@ -33,6 +33,9 @@ data class UserResource(
     val default_alias_domain: String,
     val default_alias_format: String,
     val alias_separator: String?,
+    val custom_alias_random_characters: Boolean? = null,
+    val custom_alias_random_length: Int? = null,
+    val custom_alias_random_charset: String? = null,
     val subscription: String?, // Can be null on selfhosted
     val subscription_type: String?, // Can be null on selfhosted
     val subscription_ends_at: String?, // Can be null on selfhosted

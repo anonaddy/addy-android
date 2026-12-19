@@ -141,6 +141,13 @@ class AppSettingsActivity : BaseActivity(),
             }
         }
 
+        binding.activityAppSettingsSectionConfirmAliasDeactivation.setOnLayoutClickedListener {
+            forceSwitch = true
+            binding.activityAppSettingsSectionConfirmAliasDeactivation.setSwitchChecked(
+                !binding.activityAppSettingsSectionConfirmAliasDeactivation.getSwitchChecked()
+            )
+        }
+
         binding.activityAppSettingsSectionWearos.setOnLayoutClickedListener {
             val intent = Intent(this@AppSettingsActivity, AppSettingsWearOSActivity::class.java)
             startActivity(intent)
@@ -306,6 +313,9 @@ class AppSettingsActivity : BaseActivity(),
     private fun loadSettings() {
         binding.activityAppSettingsSectionSecurity.setSwitchChecked(encryptedSettingsManager.getSettingsBool(SettingsManager.PREFS.BIOMETRIC_ENABLED))
         binding.activityAppSettingsSectionLogs.setSwitchChecked(settingsManager.getSettingsBool(SettingsManager.PREFS.STORE_LOGS))
+        binding.activityAppSettingsSectionConfirmAliasDeactivation.setSwitchChecked(
+            settingsManager.getSettingsBool(SettingsManager.PREFS.CONFIRM_ALIAS_DEACTIVATION)
+        )
         val privacyMode = encryptedSettingsManager.getSettingsBool(SettingsManager.PREFS.PRIVACY_MODE)
         binding.activityAppSettingsSectionPrivacy.setSwitchChecked(privacyMode)
 
@@ -338,6 +348,12 @@ class AppSettingsActivity : BaseActivity(),
         binding.activityAppSettingsSectionLogs.setOnSwitchCheckedChangedListener { compoundButton, checked ->
             if (compoundButton.isPressed) {
                 settingsManager.putSettingsBool(SettingsManager.PREFS.STORE_LOGS, checked)
+            }
+        }
+        binding.activityAppSettingsSectionConfirmAliasDeactivation.setOnSwitchCheckedChangedListener { compoundButton, checked ->
+            if (compoundButton.isPressed || forceSwitch) {
+                forceSwitch = false
+                settingsManager.putSettingsBool(SettingsManager.PREFS.CONFIRM_ALIAS_DEACTIVATION, checked)
             }
         }
         binding.activityAppSettingsSectionPrivacy.setOnSwitchCheckedChangedListener { compoundButton, checked ->

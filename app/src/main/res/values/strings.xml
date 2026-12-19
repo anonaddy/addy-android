@@ -71,13 +71,11 @@
     <string name="on">On</string>
     <string name="system_default">System default</string>
     <string name="app_changelog"><![CDATA[
-<h3>What\'s new in addy.io for Android 6.6.3</h3>
+<h3>What\'s new in addy.io for Android 6.6.4</h3>
+<h4>Added</h4>
+<p>- Added "Confirm alias deactivation" setting to prevent accidental alias deactivation (#47)<br />- Added option to show alias description in Watch Alias notifications (#98)<br />- Added "contains word" and "does not contain word" rule match options</p>
 <h4>Fixed/Improved</h4>
-<p>- Fixed setup falsely reporting invalid API key during network or DNS connection errors<br />- Added clear error guidance for domain resolution and network permission issues<br />- Prevented QR scanner from repeatedly triggering duplicate verification requests<br />- Stability and networking improvements</p>
-<h4> </h4>
-<h3>What\'s new in addy.io for Android Wearables 1.7.1</h3>
-<h4>Fixed/Improved</h4>
-<p>- Improved networking stability and error handling<br />- Performance improvements and other things to make the app even smoother</p>
+<p>- Included deleted aliases when filtering or searching under "All" (#96)<br />- Kept alias list single-column in phone landscape, allowed 2-line alias title wrapping, and fixed donut chart clipping<br />- Minimum supported Android version is now Android 7.0 (API 24)</p>
 ]]></string>
     <string name="addyio_instance_version_unsupported">The version of this addy.io instance is lower than the minimum required version to use this app. You can ignore this message and just use the app, but there is a good chance that some functions will not work.</string>
     <string name="contributors_list">Will Browning (addy.io)\nStjin (lead developer)\nJPH (designer)</string>
@@ -960,4 +958,10 @@
     <string name="webhook_info_desc"><![CDATA[addy sends a signed JSON POST when this rule matches an accepted email. Attachments are left out. The message body and the headers are included only when you select them, and each is limited to 1 MB. The signing secret is under More info on the rule page of the <a href="%1$s">web-app</a> instead. If deliveries to this URL keep failing, addy pauses it for one hour and emails you. Other actions on the rule still run.]]></string>
     <string name="webhook_body_included">Body included</string>
     <string name="webhook_headers_included">Headers included</string>
+    <string name="watch_alias_show_description_title">Show description instead of alias</string>
+    <string name="watch_alias_show_description_desc">Display the alias description instead of the alias email address in watch notifications (falls back to the alias if no description is set)</string>
+    <string name="confirm_alias_deactivation">Confirm alias deactivation</string>
+    <string name="confirm_alias_deactivation_desc">Ask for confirmation before deactivating an alias</string>
+    <string name="deactivate_alias">Deactivate alias</string>
+    <string name="deactivate_alias_confirmation_desc">Are you sure you want to deactivate this alias? Emails sent to it will no longer be forwarded.</string>
 </resources>

@@ -32,9 +32,15 @@ object ScreenSizeUtils {
      *     - 550dp ..< 900dp: 2 columns (Phones in landscape)
      *     - >= 900dp: 3 columns
      */
-    fun calculateNoOfColumns(availableWidthDp: Int, isTablet: Boolean = false, minItemWidthDp: Int? = null): Int {
+    fun calculateNoOfColumns(
+        availableWidthDp: Int,
+        isTablet: Boolean = false,
+        minItemWidthDp: Int? = null,
+        fontScale: Float = 1f
+    ): Int {
         if (minItemWidthDp != null) {
-            var cols = availableWidthDp / minItemWidthDp
+            val effectiveMinWidthDp = (minItemWidthDp * fontScale.coerceAtLeast(1f)).toInt().coerceAtLeast(1)
+            var cols = availableWidthDp / effectiveMinWidthDp
             if (cols < 1) cols = 1
             return cols
         }
@@ -68,10 +74,11 @@ object ScreenSizeUtils {
     fun calculateNoOfColumns(context: Context, minItemWidthDp: Int? = null): Int {
         val isTablet = context.resources.getBoolean(R.bool.isTablet)
         val displayMetrics = context.resources.displayMetrics
-        val screenWidthDp = context.resources.configuration.screenWidthDp.takeIf { it > 0 }
+        val config = context.resources.configuration
+        val screenWidthDp = config.screenWidthDp.takeIf { it > 0 }
             ?: (displayMetrics.widthPixels / displayMetrics.density).toInt()
         val availableWidthDp = getAvailableContentWidthDp(screenWidthDp, isTablet)
-        return calculateNoOfColumns(availableWidthDp, isTablet, minItemWidthDp)
+        return calculateNoOfColumns(availableWidthDp, isTablet, minItemWidthDp, config.fontScale)
     }
 
     /**
@@ -82,7 +89,7 @@ object ScreenSizeUtils {
         if (density <= 0f || widthPx <= 0) return calculateNoOfColumns(context, minItemWidthDp)
         val isTablet = context.resources.getBoolean(R.bool.isTablet)
         val widthDp = (widthPx / density).toInt()
-        return calculateNoOfColumns(widthDp, isTablet, minItemWidthDp)
+        return calculateNoOfColumns(widthDp, isTablet, minItemWidthDp, context.resources.configuration.fontScale)
     }
 
     /**
