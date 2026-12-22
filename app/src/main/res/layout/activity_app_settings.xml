@@ -149,6 +149,15 @@
                     app:sectionTitle="@string/system_search" />
 
                 <host.stjin.anonaddy.ui.customviews.SectionView
+                    android:id="@+id/activity_app_settings_section_confirm_alias_deactivation"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:sectionDescription="@string/confirm_alias_deactivation_desc"
+                    app:sectionShowSwitch="true"
+                    app:sectionStartIcon="@drawable/ic_circle_check"
+                    app:sectionTitle="@string/confirm_alias_deactivation" />
+
+                <host.stjin.anonaddy.ui.customviews.SectionView
                     android:id="@+id/activity_app_settings_section_logs"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"

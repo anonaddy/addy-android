@@ -703,7 +703,7 @@ class NotificationHelper(private val context: Context) {
     Watch alias
      */
 
-    fun createAliasWatcherNotification(emailDifference: Int, id: String, email: String) {
+    fun createAliasWatcherNotification(emailDifference: Int, id: String, email: String, description: String? = null) {
         createChannel(
             ALIAS_WATCHER_NOTIFICATION_CHANNEL_ID,
             context.resources.getString(R.string.watch_alias),
@@ -724,9 +724,11 @@ class NotificationHelper(private val context: Context) {
                 id
             )
         } else {
+            val showDescription = ServiceLocator.settingsManager.getSettingsBool(SettingsManager.PREFS.WATCH_ALIAS_SHOW_DESCRIPTION)
+            val displayAlias = if (showDescription && !description.isNullOrBlank()) description else email
             buildAliasWatcherNotification(
                 context.resources.getString(R.string.notification_new_emails),
-                context.resources.getQuantityString(R.plurals.notification_new_emails_desc, emailDifference, emailDifference, email),
+                context.resources.getQuantityString(R.plurals.notification_new_emails_desc, emailDifference, emailDifference, displayAlias),
                 id
             )
         }

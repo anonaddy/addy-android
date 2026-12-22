@@ -83,8 +83,8 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 
     implementation("androidx.compose.material3:material3:$compose_material_version")
-    implementation("androidx.core:core-ktx:1.19.1")
-    implementation("androidx.fragment:fragment-ktx:1.9.1")
+    implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.fragment:fragment-ktx:1.9.2")
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
 
     // General compose dependencies

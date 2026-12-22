@@ -123,6 +123,8 @@
     <string-array name="conditions.match">
         <item>contains</item>
         <item>does not contain</item>
+        <item>contains word</item>
+        <item>does not contain word</item>
         <item>is exactly</item>
         <item>is not</item>
         <item>starts with</item>
@@ -139,6 +141,8 @@
     <string-array name="conditions.match.name">
         <item>@string/contains</item>
         <item>@string/does_not_contain</item>
+        <item>@string/contains_word</item>
+        <item>@string/does_not_contain_word</item>
         <item>@string/is_exactly</item>
         <item>@string/is_not</item>
         <item>@string/starts_with</item>
@@ -156,6 +160,8 @@
     <string-array name="conditions.match.string">
         <item>contains</item>
         <item>does not contain</item>
+        <item>contains word</item>
+        <item>does not contain word</item>
         <item>is exactly</item>
         <item>is not</item>
         <item>starts with</item>
@@ -168,6 +174,8 @@
     <string-array name="conditions.match.string.name">
         <item>@string/contains</item>
         <item>@string/does_not_contain</item>
+        <item>@string/contains_word</item>
+        <item>@string/does_not_contain_word</item>
         <item>@string/is_exactly</item>
         <item>@string/is_not</item>
         <item>@string/starts_with</item>
@@ -275,6 +283,8 @@
     <string name="is_greater_than">is greater than</string>
     <string name="is_less_than">is less than</string>
     <string name="does_not_contain">does not contain</string>
+    <string name="contains_word">contains word</string>
+    <string name="does_not_contain_word">does not contain word</string>
     <string name="is_exactly">is exactly</string>
     <string name="is_not">is not</string>
     <string name="starts_with">starts with</string>

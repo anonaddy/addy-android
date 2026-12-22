@@ -69,6 +69,8 @@ class AliasRepository(
         }
         if (aliasSortFilter.onlyDeletedAliases) {
             parameters.add("filter[deleted]" to "only")
+        } else if (!aliasSortFilter.onlyActiveAliases && !aliasSortFilter.onlyInactiveAliases && !aliasSortFilter.onlyPinnedAliases) {
+            parameters.add("filter[deleted]" to "with")
         }
         if (aliasSortFilter.onlyPinnedAliases) {
             parameters.add("filter[pinned]" to "true")

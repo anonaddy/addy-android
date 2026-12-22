@@ -57,6 +57,14 @@
                     app:sectionSwitchChecked="true"
                     app:sectionTitle="@string/enable_feature" />
 
+                <host.stjin.anonaddy.ui.customviews.SectionView
+                    android:id="@+id/appsettings_features_watch_alias_show_description_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:sectionDescription="@string/watch_alias_show_description_desc"
+                    app:sectionShowSwitch="true"
+                    app:sectionTitle="@string/watch_alias_show_description_title" />
+
 
             </LinearLayout>
 

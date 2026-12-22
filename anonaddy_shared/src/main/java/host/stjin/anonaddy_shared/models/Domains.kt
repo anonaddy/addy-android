@@ -15,6 +15,7 @@ data class Domains(
     val from_name: String?,
     var aliases_count: Int?,
     var family_aliases_count: Int? = 0,
+    val aliases: List<Aliases>? = null,
     val default_recipient: Recipients?,
     var active: Boolean,
     var catch_all: Boolean,

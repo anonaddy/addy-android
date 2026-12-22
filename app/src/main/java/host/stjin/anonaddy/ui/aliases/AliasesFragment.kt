@@ -513,9 +513,9 @@ class AliasesFragment : BaseFragment(), AddAliasBottomDialogFragment.AddAliasBot
             if (oneTimeRecyclerViewActions) {
                 oneTimeRecyclerViewActions = false
                 shimmerItemCount = 100
-                shimmerLayoutManager = GridLayoutManager(activity, ScreenSizeUtils.calculateNoOfColumns(requireContext()))
-                layoutManager = GridLayoutManager(activity, ScreenSizeUtils.calculateNoOfColumns(requireContext()))
-                ScreenSizeUtils.setupAutoFitGrid(this)
+                shimmerLayoutManager = GridLayoutManager(activity, ScreenSizeUtils.calculateNoOfColumns(requireContext(), minItemWidthDp = 480))
+                layoutManager = GridLayoutManager(activity, ScreenSizeUtils.calculateNoOfColumns(requireContext(), minItemWidthDp = 480))
+                ScreenSizeUtils.setupAutoFitGrid(this, minItemWidthDp = 480)
 
                 val resId: Int = R.anim.layout_animation_fall_down
                 val animation = AnimationUtils.loadLayoutAnimation(context, resId)

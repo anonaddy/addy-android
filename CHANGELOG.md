@@ -1,5 +1,24 @@
 # Changelog
 
+## [v6.6.4] - 2026-12-19
+
+### addy.io
+
+##### Added
+
+- Added a "Confirm alias deactivation" setting in App Settings to prevent accidental alias deactivation (#47)
+- Added a "Show description instead of alias" option for Watch Alias notifications (#98)
+- Added `contains word` and `does not contain word` string match options for rules
+- Added `custom_alias_random_characters`, `custom_alias_random_length`, `custom_alias_random_charset` to `UserResource`, and `aliases` to `Domains`
+
+##### Fixed/Improved
+
+- Included deleted aliases when filtering/searching by "All" to match the web app (#96)
+- Kept the alias list in a single column on phones in landscape and allowed 2-line alias title wrapping so long aliases stay readable (anonaddy/anonaddy#974)
+- Fixed the alias card donut chart clipping in wide landscape rows
+- Updated minimum supported addy.io instance version to 1.7.5
+- Updated minimum Android SDK to Android 7.0 (API 24) to support updated AndroidX dependencies
+
 ## [v6.6.3] - 2026-11-27
 
 ### addy.io

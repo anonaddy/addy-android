@@ -56,6 +56,7 @@ class SettingsManager(encrypt: Boolean, private val context: Context) {
         RECENT_SEARCHES_BLOCKLIST(true, PREFTYPES.STRING, "recent_searches_blocklist"),
         RECENT_SEARCHES_LABELS(true, PREFTYPES.STRING, "recent_searches_labels"),
         PRIVACY_MODE(true, PREFTYPES.BOOLEAN, "privacy_mode"),
+        CONFIRM_ALIAS_DEACTIVATION(false, PREFTYPES.BOOLEAN, "confirm_alias_deactivation"),
         SYSTEM_SEARCH(true, PREFTYPES.BOOLEAN, "system_search"),
         SYSTEM_SEARCH_LAST_SYNC(true, PREFTYPES.STRING, "system_search_last_sync"),
         API_KEY(true, PREFTYPES.STRING, "API_KEY"),
@@ -109,6 +110,7 @@ class SettingsManager(encrypt: Boolean, private val context: Context) {
 
         // When BACKGROUND_SERVICE_CACHE_DATA_ALIASES gets updated the current list will move moved to BACKGROUND_SERVICE_CACHE_DATA_ALIASES_PREVIOUS for the AliasWatcher to compare
         BACKGROUND_SERVICE_WATCH_ALIAS_LIST(true, PREFTYPES.STRINGSET, "background_service_watch_alias_list"),
+        WATCH_ALIAS_SHOW_DESCRIPTION(false, PREFTYPES.BOOLEAN, "watch_alias_show_description"),
         BACKGROUND_SERVICE_CACHE_WATCH_ALIAS_DATA(true, PREFTYPES.STRING, "cache_watch_alias_data"),
         BACKGROUND_SERVICE_CACHE_WATCH_ALIAS_DATA_PREVIOUS(true, PREFTYPES.STRING, "cache_watch_alias_data_previous"),
         //endregion

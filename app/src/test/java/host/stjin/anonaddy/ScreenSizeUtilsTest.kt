@@ -106,4 +106,19 @@ class ScreenSizeUtilsTest {
         // Split screen window resized to narrow width (< 420dp)
         assertEquals(1, ScreenSizeUtils.calculateNoOfColumns(350, isTablet = true))
     }
+
+    @Test
+    fun testAliasMinItemWidthPhoneLandscapeSingleColumn() {
+        // Pixel 8 / Pixel 8 Pro in landscape (~880-930dp available) stays 1 column with 480dp minItemWidthDp
+        assertEquals(1, ScreenSizeUtils.calculateNoOfColumns(880, isTablet = false, minItemWidthDp = 480))
+        assertEquals(1, ScreenSizeUtils.calculateNoOfColumns(930, isTablet = false, minItemWidthDp = 480))
+    }
+
+    @Test
+    fun testAliasMinItemWidthTabletAndFontScale() {
+        // 1056dp available with 480dp minItemWidthDp fits 2 columns at 1.0x fontScale
+        assertEquals(2, ScreenSizeUtils.calculateNoOfColumns(1056, isTablet = true, minItemWidthDp = 480, fontScale = 1.0f))
+        // At 1.3x fontScale (effective min width = 624dp), 1056dp drops to 1 column
+        assertEquals(1, ScreenSizeUtils.calculateNoOfColumns(1056, isTablet = true, minItemWidthDp = 480, fontScale = 1.3f))
+    }
 }
