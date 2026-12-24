@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 376630200,
-      "versionName": "v6.6.3",
+      "versionCode": 376640100,
+      "versionName": "v6.6.4",
       "outputFile": "app-gplayless-release.apk"
     }
   ],
@@ -33,5 +33,5 @@
       ]
     }
   ],
-  "minSdkVersionForDexing": 23
+  "minSdkVersionForDexing": 24
 }
