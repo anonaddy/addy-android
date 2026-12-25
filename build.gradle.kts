@@ -35,7 +35,6 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { setUrl("https://maven.pkg.jetbrains.space/public/p/compose/dev") }
         maven { setUrl("https://jitpack.io") }
     }
 }
