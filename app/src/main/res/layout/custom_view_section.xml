@@ -108,6 +108,7 @@
             android:clickable="true"
             android:enabled="true"
             android:focusable="true"
+            app:thumbIconTint="@color/thumb_icon_tint"
             android:visibility="gone" />
 
     </LinearLayout>

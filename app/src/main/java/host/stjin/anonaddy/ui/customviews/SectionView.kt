@@ -47,7 +47,13 @@ class SectionView @JvmOverloads constructor(context: Context?, attrs: AttributeS
 
     private val switchCheckedChangeListener =
 
-        CompoundButton.OnCheckedChangeListener { compoundButton, b -> listener?.onCheckedChange(compoundButton, b) }
+        CompoundButton.OnCheckedChangeListener { compoundButton, b ->
+            materialSwitch?.thumbIconDrawable = ContextCompat.getDrawable(
+                context!!,
+                if (b) R.drawable.ic_check else R.drawable.ic_close
+                )
+            listener?.onCheckedChange(compoundButton, b)
+        }
 
     private val layoutClickedListener =
 
@@ -195,6 +201,10 @@ class SectionView @JvmOverloads constructor(context: Context?, attrs: AttributeS
     }
 
     fun setSwitchChecked(boolean: Boolean) {
+        materialSwitch?.thumbIconDrawable = ContextCompat.getDrawable(
+            context!!,
+            if (boolean) R.drawable.ic_check else R.drawable.ic_close
+            )
         materialSwitch?.isChecked = boolean
     }
 
