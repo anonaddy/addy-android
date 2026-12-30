@@ -52,6 +52,7 @@ class EditDomainDescriptionBottomDialogFragment : BaseBottomSheetDialogFragment(
             // Set button listeners and current description
             binding.bsEditdomainDomainSaveButton.setOnClickListener(this)
             binding.bsEditdomainDomainDescTiet.setText(description)
+            enableScrollableEditText(binding.bsEditdomainDomainDescTiet)
         } else {
             dismiss()
         }
@@ -66,7 +67,7 @@ class EditDomainDescriptionBottomDialogFragment : BaseBottomSheetDialogFragment(
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = BottomSheetDialog(requireContext(), theme)
-        dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        configureResizableDescriptionSheet(dialog)
         return dialog
     }
 

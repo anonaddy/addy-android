@@ -964,4 +964,6 @@
     <string name="confirm_alias_deactivation_desc">Ask for confirmation before deactivating an alias</string>
     <string name="deactivate_alias">Deactivate alias</string>
     <string name="deactivate_alias_confirmation_desc">Are you sure you want to deactivate this alias? Emails sent to it will no longer be forwarded.</string>
+    <string name="notify_account_notifications_offers_title">Notify me about offers</string>
+    <string name="notify_account_notifications_offers_desc">Receive notifications for offers and promotions</string>
 </resources>

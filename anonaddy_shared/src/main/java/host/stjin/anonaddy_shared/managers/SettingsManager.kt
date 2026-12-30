@@ -36,6 +36,7 @@ class SettingsManager(encrypt: Boolean, private val context: Context) {
         NOTIFY_FAILED_DELIVERIES(false, PREFTYPES.BOOLEAN, "notify_failed_deliveries"),
         NOTIFY_FAILED_DELIVERIES_TYPE(false, PREFTYPES.STRING, "notify_failed_deliveries_type"),
         NOTIFY_ACCOUNT_NOTIFICATIONS(false, PREFTYPES.BOOLEAN, "notify_account_notifications"),
+        NOTIFY_ACCOUNT_NOTIFICATIONS_OFFERS(false, PREFTYPES.BOOLEAN, "notify_account_notifications_offers"),
         NOTIFY_API_TOKEN_EXPIRY(false, PREFTYPES.BOOLEAN, "notify_api_token_expiry"),
         NOTIFY_CERTIFICATE_EXPIRY(false, PREFTYPES.BOOLEAN, "notify_certificate_expiry"),
         NOTIFY_DOMAIN_ERROR(false, PREFTYPES.BOOLEAN, "notify_domain_error"),

@@ -181,9 +181,12 @@ class AccountNotificationsFragment : BaseFragment(),
 
     fun fragmentShown() {
         if (::accountNotificationsAdapter.isInitialized) {
+            val filteredCount = ServiceLocator.appMaintenanceRepository
+                .filterAccountNotificationsForCount(accountNotificationsAdapter.currentList)
+                .size
             encryptedSettingsManager?.putSettingsInt(
                 SettingsManager.PREFS.BACKGROUND_SERVICE_CACHE_ACCOUNT_NOTIFICATIONS_COUNT,
-                accountNotificationsAdapter.itemCount
+                filteredCount
             )
         }
     }

@@ -60,7 +60,9 @@ class MainViewModel(application: Application) : BaseViewModel(application) {
     suspend fun getNewAccountNotificationsCount(): Int {
         val result = appMaintenanceRepository.getAllAccountNotifications()
         val currentAccountNotifications = encryptedSettingsManager.getSettingsInt(SettingsManager.PREFS.BACKGROUND_SERVICE_CACHE_ACCOUNT_NOTIFICATIONS_COUNT)
-        val listSize = (result as? NetworkResult.Success)?.data?.data?.size ?: 0
+        val listSize = (result as? NetworkResult.Success)?.data?.data?.let {
+            appMaintenanceRepository.filterAccountNotificationsForCount(it).size
+        } ?: 0
         return if (listSize > currentAccountNotifications) listSize - currentAccountNotifications else 0
     }
 

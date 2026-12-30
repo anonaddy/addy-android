@@ -52,6 +52,7 @@ class EditRecipientDescriptionBottomDialogFragment : BaseBottomSheetDialogFragme
             // Set button listeners and current description
             binding.bsEditrecipientRecipientSaveButton.setOnClickListener(this)
             binding.bsEditrecipientRecipientDescTiet.setText(description)
+            enableScrollableEditText(binding.bsEditrecipientRecipientDescTiet)
         } else {
             dismiss()
         }
@@ -66,7 +67,7 @@ class EditRecipientDescriptionBottomDialogFragment : BaseBottomSheetDialogFragme
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = BottomSheetDialog(requireContext(), theme)
-        dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        configureResizableDescriptionSheet(dialog)
         return dialog
     }
 

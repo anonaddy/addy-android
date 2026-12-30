@@ -53,6 +53,10 @@ class AppSettingsFeaturesNotifyAccountNotificationsActivity : BaseActivity() {
             forceSwitch = true
             binding.activityAppSettingsFeaturesNotifyAccountNotificationsSection.setSwitchChecked(!binding.activityAppSettingsFeaturesNotifyAccountNotificationsSection.getSwitchChecked())
         }
+        binding.activityAppSettingsFeaturesNotifyAccountNotificationsOffersSection.setOnLayoutClickedListener {
+            forceSwitch = true
+            binding.activityAppSettingsFeaturesNotifyAccountNotificationsOffersSection.setSwitchChecked(!binding.activityAppSettingsFeaturesNotifyAccountNotificationsOffersSection.getSwitchChecked())
+        }
         binding.activityAppSettingsFeaturesNotifyAccountNotificationsActivity.setOnLayoutClickedListener {
             val intent = Intent(this@AppSettingsFeaturesNotifyAccountNotificationsActivity, AccountNotificationsActivity::class.java)
             startActivity(intent)
@@ -65,15 +69,25 @@ class AppSettingsFeaturesNotifyAccountNotificationsActivity : BaseActivity() {
         binding.activityAppSettingsFeaturesNotifyAccountNotificationsSection.setSwitchChecked(
             settingsManager.getSettingsBool(SettingsManager.PREFS.NOTIFY_ACCOUNT_NOTIFICATIONS)
         )
+        binding.activityAppSettingsFeaturesNotifyAccountNotificationsOffersSection.setSwitchChecked(
+            settingsManager.getSettingsBool(SettingsManager.PREFS.NOTIFY_ACCOUNT_NOTIFICATIONS_OFFERS)
+        )
     }
 
     private fun setOnSwitchListeners() {
         binding.activityAppSettingsFeaturesNotifyAccountNotificationsSection.setOnSwitchCheckedChangedListener { compoundButton, checked ->
             if (compoundButton.isPressed || forceSwitch) {
+                forceSwitch = false
                 settingsManager.putSettingsBool(SettingsManager.PREFS.NOTIFY_ACCOUNT_NOTIFICATIONS, checked)
 
                 // Since account notifications should be monitored in the background, call scheduleBackgroundWorker. This method will schedule the service if its required
                 BackgroundWorkerHelper(this@AppSettingsFeaturesNotifyAccountNotificationsActivity).scheduleBackgroundWorker()
+            }
+        }
+        binding.activityAppSettingsFeaturesNotifyAccountNotificationsOffersSection.setOnSwitchCheckedChangedListener { compoundButton, checked ->
+            if (compoundButton.isPressed || forceSwitch) {
+                forceSwitch = false
+                settingsManager.putSettingsBool(SettingsManager.PREFS.NOTIFY_ACCOUNT_NOTIFICATIONS_OFFERS, checked)
             }
         }
     }

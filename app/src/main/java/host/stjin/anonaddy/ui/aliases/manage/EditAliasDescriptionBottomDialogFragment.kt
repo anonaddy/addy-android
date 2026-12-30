@@ -52,6 +52,7 @@ class EditAliasDescriptionBottomDialogFragment : BaseBottomSheetDialogFragment()
             // Set button listeners and current description
             binding.bsEditaliasAliasSaveButton.setOnClickListener(this)
             binding.bsEditaliasAliasDescTiet.setText(description)
+            enableScrollableEditText(binding.bsEditaliasAliasDescTiet)
         } else {
             dismiss()
         }
@@ -65,7 +66,7 @@ class EditAliasDescriptionBottomDialogFragment : BaseBottomSheetDialogFragment()
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = BottomSheetDialog(requireContext(), theme)
-        dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        configureResizableDescriptionSheet(dialog)
         return dialog
     }
 
