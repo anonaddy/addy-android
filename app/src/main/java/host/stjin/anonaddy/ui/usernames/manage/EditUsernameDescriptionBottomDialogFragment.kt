@@ -52,6 +52,7 @@ class EditUsernameDescriptionBottomDialogFragment : BaseBottomSheetDialogFragmen
             // Set button listeners and current description
             binding.bsEditusernameUsernameSaveButton.setOnClickListener(this)
             binding.bsEditusernameUsernameDescTiet.setText(description)
+            enableScrollableEditText(binding.bsEditusernameUsernameDescTiet)
         } else {
             dismiss()
         }
@@ -66,7 +67,7 @@ class EditUsernameDescriptionBottomDialogFragment : BaseBottomSheetDialogFragmen
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = BottomSheetDialog(requireContext(), theme)
-        dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        configureResizableDescriptionSheet(dialog)
         return dialog
     }
 

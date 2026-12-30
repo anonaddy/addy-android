@@ -70,9 +70,11 @@
                     android:gravity="top"
                     android:imeOptions="actionDone"
                     android:inputType="textMultiLine"
-                    android:lines="5"
-                    android:maxLines="5"
-                    android:minLines="5" />
+                    android:fadeScrollbars="false"
+                    android:maxLines="12"
+                    android:minLines="5"
+                    android:overScrollMode="always"
+                    android:scrollbars="vertical" />
 
             </com.google.android.material.textfield.TextInputLayout>
 

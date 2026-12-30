@@ -46,7 +46,6 @@ class SectionView @JvmOverloads constructor(context: Context?, attrs: AttributeS
     private var cardView: MaterialCardView? = null
 
     private val switchCheckedChangeListener =
-
         CompoundButton.OnCheckedChangeListener { compoundButton, b -> listener?.onCheckedChange(compoundButton, b) }
 
     private val layoutClickedListener =

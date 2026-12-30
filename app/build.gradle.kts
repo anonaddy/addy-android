@@ -23,10 +23,10 @@ configure<ApplicationExtension> {
         Reserve the last two digits for a multi-APK variant, 00 for app, 01 for wearOS
          */
 
-        // SDK 37 + v6.6.4 + release 01 + 00 (for app)
-        versionCode = 376640100 // https://developer.android.com/training/wearables/packaging
+        // SDK 37 + v6.6.5 + release 01 + 00 (for app)
+        versionCode = 376650100 // https://developer.android.com/training/wearables/packaging
         // The "v" is important, as the updater class compares with the RSS feed on GitHub
-        versionName = "v6.6.4"
+        versionName = "v6.6.5"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

@@ -97,12 +97,21 @@ class AppMaintenanceRepository(
         return handleResponse(response, "getAllAccountNotifications") { gson.fromJson(it) }
     }
 
+    fun filterAccountNotificationsForCount(notifications: List<AccountNotifications>): List<AccountNotifications> {
+        val includeOffers = settingsManager.getSettingsBool(SettingsManager.PREFS.NOTIFY_ACCOUNT_NOTIFICATIONS_OFFERS)
+        return if (includeOffers) {
+            notifications
+        } else {
+            notifications.filterNot { it.category.equals("Offer", ignoreCase = true) }
+        }
+    }
+
     suspend fun cacheAccountNotificationsCountForWidgetAndBackgroundService(): NetworkResult<Boolean> {
         return when (val notificationsResult = getAllAccountNotifications()) {
             is NetworkResult.Success -> {
                 val result = notificationsResult.data
                 val currentAccountNotifications = encryptedSettingsManager.getSettingsInt(SettingsManager.PREFS.BACKGROUND_SERVICE_CACHE_ACCOUNT_NOTIFICATIONS_COUNT)
-                val totalCount = result.meta?.total ?: result.data.size
+                val totalCount = filterAccountNotificationsForCount(result.data).size
 
                 encryptedSettingsManager.putSettingsInt(
                     SettingsManager.PREFS.BACKGROUND_SERVICE_CACHE_ACCOUNT_NOTIFICATIONS_COUNT_PREVIOUS,

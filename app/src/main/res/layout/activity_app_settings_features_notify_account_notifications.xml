@@ -58,6 +58,15 @@
                     app:sectionTitle="@string/enable_feature" />
 
                 <host.stjin.anonaddy.ui.customviews.SectionView
+                    android:id="@+id/activity_app_settings_features_notify_account_notifications_offers_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:sectionDescription="@string/notify_account_notifications_offers_desc"
+                    app:sectionShowSwitch="true"
+                    app:sectionSwitchChecked="false"
+                    app:sectionTitle="@string/notify_account_notifications_offers_title" />
+
+                <host.stjin.anonaddy.ui.customviews.SectionView
                     android:id="@+id/activity_app_settings_features_notify_account_notifications_activity"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"

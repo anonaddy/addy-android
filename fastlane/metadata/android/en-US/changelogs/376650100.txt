@@ -1,0 +1,5 @@
+What's new in addy.io 6.6.5:
+• Added "Notify me about offers" toggle (off by default) in Account Notifications
+• Added Material 3 check/cross icons to switches
+• Fixed startup crash on large API responses (e.g. long alias lists)
+• Made description edit sheets scrollable with visible scrollbar and taller text area

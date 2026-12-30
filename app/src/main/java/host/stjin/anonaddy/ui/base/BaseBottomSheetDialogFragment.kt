@@ -22,6 +22,36 @@ open class BaseBottomSheetDialogFragment : BottomSheetDialogFragment() {
         return (dp * density + 0.5f).toInt()
     }
 
+    /**
+     * Prevents parent NestedScrollView / BottomSheetBehavior from intercepting vertical
+     * scroll gestures inside a multiline EditText when its content can scroll.
+     */
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    protected fun enableScrollableEditText(editText: android.widget.EditText) {
+        editText.setOnTouchListener { view, event ->
+            if (view.canScrollVertically(1) || view.canScrollVertically(-1)) {
+                when (event.actionMasked) {
+                    android.view.MotionEvent.ACTION_DOWN,
+                    android.view.MotionEvent.ACTION_MOVE -> {
+                        view.parent?.requestDisallowInterceptTouchEvent(true)
+                    }
+                    android.view.MotionEvent.ACTION_UP,
+                    android.view.MotionEvent.ACTION_CANCEL -> {
+                        view.parent?.requestDisallowInterceptTouchEvent(false)
+                    }
+                }
+            }
+            false
+        }
+    }
+
+    /**
+     * Configures a BottomSheetDialog to expand to fit its contents flush at the bottom of the screen.
+     */
+    protected fun configureResizableDescriptionSheet(dialog: com.google.android.material.bottomsheet.BottomSheetDialog) {
+        dialog.behavior.state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## [v6.6.5] - 2026-12-30
+
+### addy.io
+
+##### Added
+
+- Added "Notify me about offers" toggle (off by default) in Account Notifications settings to opt in or out of `Offer` category notifications
+- Added Material 3 Expressive check/cross thumb icons to switches (#101)
+
+##### Fixed/Improved
+
+- Fixed startup crash (`NetworkOnMainThreadException` / null `UiState`) when reading large API responses by moving response body reads to the IO dispatcher and guarding null parses (#100)
+- Made description edit bottom sheets scrollable with a visible scrollbar and auto-sizing up to 12 lines (#106)
+- Removed dead `maven.pkg.jetbrains.space` repository from Gradle configuration
+
 ## [v6.6.4] - 2026-12-19
 
 ### addy.io

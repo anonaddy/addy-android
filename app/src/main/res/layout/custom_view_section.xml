@@ -108,6 +108,7 @@
             android:clickable="true"
             android:enabled="true"
             android:focusable="true"
+            app:thumbIcon="@drawable/selector_switch_thumb_icon"
             android:visibility="gone" />
 
     </LinearLayout>
