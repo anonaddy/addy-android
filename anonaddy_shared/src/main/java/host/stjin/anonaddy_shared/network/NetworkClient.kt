@@ -354,7 +354,15 @@ open class BaseNetworkClient(
         return errorMessage
     }
 
-    protected fun <T> handleResponse(
+    private suspend fun readBodyString(response: Response): String = withContext(dispatchers.io) {
+        response.use { it.body.string() }
+    }
+
+    private suspend fun readBodyBytes(response: Response): ByteArray = withContext(dispatchers.io) {
+        response.use { it.body.bytes() }
+    }
+
+    protected suspend fun <T> handleResponse(
         networkResponse: NetworkResponse,
         methodName: String,
         parser: (String) -> T
@@ -366,30 +374,53 @@ open class BaseNetworkClient(
             }
             is NetworkResponse.Success -> {
                 val response = networkResponse.response
-                val bodyString = try {
-                    response.body?.string().orEmpty()
-                } catch (e: Exception) {
-                    ""
-                }
                 val code = response.code
                 when (code) {
                     200, 201 -> {
+                        val bodyString = try {
+                            readBodyString(response)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            val errorMessage = handleGenericError(code, "", methodName, e)
+                            return NetworkResult.Error(errorMessage, code, e)
+                        }
                         try {
-                            NetworkResult.Success(parser(bodyString), code)
+                            val parsed = parser(bodyString)
+                            if (parsed == null) {
+                                val errorMessage = handleGenericError(
+                                    code,
+                                    bodyString,
+                                    methodName,
+                                    IllegalStateException("Empty or null parsed response body")
+                                )
+                                NetworkResult.Error(errorMessage, code)
+                            } else {
+                                NetworkResult.Success(parsed, code)
+                            }
                         } catch (e: Exception) {
                             val errorMessage = handleGenericError(code, bodyString, methodName, e)
                             NetworkResult.Error(errorMessage, code, e)
                         }
                     }
                     204 -> {
+                        response.close()
                         @Suppress("UNCHECKED_CAST")
                         NetworkResult.Success(Unit as T, code)
                     }
                     401 -> {
+                        response.close()
                         invalidApiKey()
                         NetworkResult.Error("Unauthorized", code)
                     }
                     else -> {
+                        val bodyString = try {
+                            readBodyString(response)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            ""
+                        }
                         val errorMessage = handleGenericError(code, bodyString, methodName, null)
                         NetworkResult.Error(errorMessage, code)
                     }
@@ -398,13 +429,13 @@ open class BaseNetworkClient(
         }
     }
 
-    protected fun <T> handleResponse(
+    protected suspend fun <T> handleResponse(
         response: Response,
         methodName: String,
         parser: (String) -> T
     ): NetworkResult<T> = handleResponse(NetworkResponse.Success(response), methodName, parser)
 
-    protected fun handleStatusResponse(
+    protected suspend fun handleStatusResponse(
         networkResponse: NetworkResponse,
         methodName: String,
         expectedCode: Int = 200
@@ -416,19 +447,25 @@ open class BaseNetworkClient(
             }
             is NetworkResponse.Success -> {
                 val response = networkResponse.response
-                val bodyString = try {
-                    response.body?.string().orEmpty()
-                } catch (e: Exception) {
-                    ""
-                }
                 val code = response.code
                 when (code) {
-                    expectedCode -> NetworkResult.Success(expectedCode.toString(), code)
+                    expectedCode -> {
+                        response.close()
+                        NetworkResult.Success(expectedCode.toString(), code)
+                    }
                     401 -> {
+                        response.close()
                         invalidApiKey()
                         NetworkResult.Error("Unauthorized", code)
                     }
                     else -> {
+                        val bodyString = try {
+                            readBodyString(response)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            ""
+                        }
                         val errorMessage = handleGenericError(code, bodyString, methodName, null)
                         NetworkResult.Error(errorMessage, code)
                     }
@@ -437,13 +474,13 @@ open class BaseNetworkClient(
         }
     }
 
-    protected fun handleStatusResponse(
+    protected suspend fun handleStatusResponse(
         response: Response,
         methodName: String,
         expectedCode: Int = 200
     ): NetworkResult<String> = handleStatusResponse(NetworkResponse.Success(response), methodName, expectedCode)
 
-    protected fun handleByteArrayResponse(
+    protected suspend fun handleByteArrayResponse(
         networkResponse: NetworkResponse,
         methodName: String
     ): NetworkResult<ByteArray> {
@@ -458,9 +495,12 @@ open class BaseNetworkClient(
                 when (code) {
                     200 -> {
                         val data = try {
-                            response.body?.bytes() ?: ByteArray(0)
+                            readBodyBytes(response)
+                        } catch (e: CancellationException) {
+                            throw e
                         } catch (e: Exception) {
-                            ByteArray(0)
+                            val errorMessage = handleGenericError(code, "", methodName, e)
+                            return NetworkResult.Error(errorMessage, code, e)
                         }
                         NetworkResult.Success(data, code)
                     }
@@ -471,8 +511,10 @@ open class BaseNetworkClient(
                     }
                     else -> {
                         val bodyBytes = try {
-                            response.body?.bytes() ?: ByteArray(0)
-                        } catch (e: Exception) {
+                            readBodyBytes(response)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
                             ByteArray(0)
                         }
                         val errorMessage = ErrorHelper.getErrorMessage(bodyBytes)
@@ -489,7 +531,7 @@ open class BaseNetworkClient(
         }
     }
 
-    protected fun handleByteArrayResponse(
+    protected suspend fun handleByteArrayResponse(
         response: Response,
         methodName: String
     ): NetworkResult<ByteArray> = handleByteArrayResponse(NetworkResponse.Success(response), methodName)
